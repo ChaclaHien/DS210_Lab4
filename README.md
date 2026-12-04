@@ -3,6 +3,7 @@
 - Bài 1: LSTM Encoder-Decoder
 - Bài 2: LSTM + Bahdanau attention
 - Bài 3: LSTM + Luong attention (general)
+
 | Bài | Mô hình | File |
 |---|---|---|
 | 1 | LSTM Encoder-Decoder | `models/lstm.py` |
