@@ -1,5 +1,8 @@
 # Bài thực hành 4: Dịch máy Anh - Việt (PhoMT)
 
+- Bài 1: LSTM Encoder-Decoder
+- Bài 2: LSTM + Bahdanau attention
+- Bài 3: LSTM + Luong attention (general)
 | Bài | Mô hình | File |
 |---|---|---|
 | 1 | LSTM Encoder-Decoder | `models/lstm.py` |
@@ -7,6 +10,23 @@
 | 3 | LSTM + Luong attention (general) | `models/lstm_luong.py` |
 
 Cả 3 mô hình: 3 lớp encoder, 3 lớp decoder, hidden size 256, Adam, đánh giá ROUGE-L.
+
+## Chạy
+## Kết quả
+
+Train trên Kaggle (GPU), batch 32, learning rate 0.001, dừng sớm sau 5 epoch không tăng.
+
+| Bài | Mô hình | Số epoch | Epoch tốt nhất | Dev ROUGE-L | Test ROUGE-L | Thời gian |
+|---|---|---|---|---|---|---|
+| 1 | LSTM | 15 | 10 | 0.2333 | 0.2379 | ~33 phút |
+| 2 | LSTM + Bahdanau | 17 | 12 | 0.2381 | 0.2399 | ~57 phút |
+| 3 | LSTM + Luong | 20 | 15 | 0.3595 | **0.3639** | ~62 phút |
+
+Nhận xét:
+
+- Luong attention cho kết quả tốt nhất, cao hơn mô hình không attention khoảng 0.126 điểm ROUGE-L.
+- Bahdanau chỉ nhỉnh hơn không attention (0.2399 so với 0.2379). Nguyên nhân có thể do bản cài đặt rút gọn: encoder một chiều và context không được đưa trực tiếp vào lớp output. Giả thuyết này chưa được kiểm chứng.
+- Ở cả 3 mô hình, loss train vẫn giảm khi điểm dev đã chững lại, cho thấy dấu hiệu overfit.
 
 ## Cấu trúc thư mục
 
@@ -67,9 +87,11 @@ Nếu train lâu, dùng **Save Version → Save & Run All** để Kaggle chạy 
 
 ## Chạy trên máy local
 
+Tải [PhoMT](https://drive.google.com/drive/folders/186OAOuSEYEDVcry7WP5UBdqECXo26QAb) và đặt `small-train.json`, `small-dev.json`, `small-test.json` vào thư mục `datasets/`.
 Tải [PhoMT](https://drive.google.com/drive/folders/186OAOuSEYEDVcry7WP5UBdqECXo26QAb), đặt 3 file `small-*.json` vào thư mục `datasets/`.
 
 ```
 pip install -r requirements.txt
 python assignment-4.py
+python assignment-4.py 2
 ```
